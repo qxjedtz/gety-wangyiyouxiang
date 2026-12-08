@@ -1,4 +1,4 @@
-# Gety 网易邮箱连接器 (netease-mail)
+# Gety 网易邮箱连接器 (qxjedtz-netease-mail)
 
 通过 **IMAP** 把网易邮箱（`@163.com` / `@126.com` / `@yeah.net` / 自定义企业邮）
 收件箱（INBOX）的最新邮件索引为可搜索的 Gety 文档。
@@ -113,22 +113,22 @@ runner 会在独立进程里按 manifest 的 `permissions` 启动连接器，是
 ```bash
 gety connector install . --dry-run   # 先看权限摘要（无 `!` 高风险行）
 gety connector install --yes --secret auth_code   # auth_code 是 password 字段，必须用 --secret
-gety connector poll netease-mail
-gety connector show netease-mail
+gety connector poll qxjedtz-netease-mail
+gety connector show qxjedtz-netease-mail
 gety search "关键词" -c "网易邮箱"
 ```
 
 或在 **Gety → 设置 → 连接器 → 从本地文件夹安装**，在权限审阅后填写配置。
 
-改代码后 `deno task build` 再 `gety connector restart netease-mail`； 改 id /
-字段 / 游标语义后用 `gety connector rebuild netease-mail` 清旧文档； 改
-`manifest.json`（含权限）后需 `gety connector remove` 再装。
+改代码后 `deno task build` 再 `gety connector restart qxjedtz-netease-mail`； 改
+id / 字段 / 游标语义后用 `gety connector rebuild qxjedtz-netease-mail`
+清旧文档； 改 `manifest.json`（含权限）后需 `gety connector remove` 再装。
 
 ## 发布（需要时再做）
 
-- 发布前把 manifest `id` 改成**带你自己前缀**的唯一值（当前 `netease-mail`
-  仅为本地/个人；`gety-sample-connector` 的 `package.json` 顶层 `name` /
-  `homepage` / `repository` 请替换为你自己的仓库）。id 一经发布不可更改。
+- manifest `id` 已设为带你前缀的唯一值 `qxjedtz-netease-mail`（id
+  一经发布不可更改）。 `package.json` 顶层 `name` / `homepage` / `repository`
+  请替换为你自己的仓库地址。
 - 若 id、字段或游标跳过逻辑变更过，升级时把 manifest `sync_version` +1，
   让老用户自动重建。
 - GitHub Releases：`deno task build && deno task package` 产出
