@@ -124,18 +124,6 @@ gety search "关键词" -c "网易邮箱"
 id / 字段 / 游标语义后用 `gety connector rebuild qxjedtz-netease-mail`
 清旧文档； 改 `manifest.json`（含权限）后需 `gety connector remove` 再装。
 
-## 发布（需要时再做）
-
-- manifest `id` 已设为带你前缀的唯一值 `qxjedtz-netease-mail`（id
-  一经发布不可更改）。 `package.json` 顶层 `name` / `homepage` / `repository`
-  请替换为你自己的仓库地址。
-- 若 id、字段或游标跳过逻辑变更过，升级时把 manifest `sync_version` +1，
-  让老用户自动重建。
-- GitHub Releases：`deno task build && deno task package` 产出
-  `release/manifest.json` 与 `<id>-<version>.zip`；打 `v*` tag 触发发布流。
-- npm：`package.json.gety` 由 `deno task sync` 从 manifest 生成；`files` 需含
-  `icon.svg`；`homepage` 指向本文档。
-
 ## 已知限制 / 取舍
 
 - 仅 INBOX，仅正文文本，不含附件、不含邮件内嵌图片。
