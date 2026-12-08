@@ -1,0 +1,112 @@
+{
+	"name": "gety-netease-mail",
+	"version": "0.2.7",
+	"description": "通过 IMAP 索引网易邮箱（163/126/yeah/自定义域名）收件箱的最新邮件为可搜索文档。",
+	"keywords": [
+		"gety",
+		"gety-connector",
+		"imap",
+		"netease",
+		"163"
+	],
+	"homepage": "https://example.invalid/gety-netease-mail#readme",
+	"bugs": "https://example.invalid/gety-netease-mail/issues",
+	"repository": {
+		"type": "git",
+		"url": "git+https://example.invalid/gety-netease-mail.git"
+	},
+	"files": [
+		"dist/main.js",
+		"dist/main.js.map",
+		"icon.svg",
+		"CHANGELOG.md"
+	],
+	"scripts": {
+		"prepublishOnly": "deno task sync:check"
+	},
+	"publishConfig": {
+		"access": "public"
+	},
+	"gety": {
+		"id": "netease-mail",
+		"name": "网易邮箱",
+		"version": "0.2.7",
+		"min_gety_app_version": "0.7.0",
+		"capabilities": [
+			"data-source"
+		],
+		"entry": "dist/main.js",
+		"icon": "icon.svg",
+		"description": "通过 IMAP 索引网易邮箱（163/126/yeah/自定义域名）收件箱的最新邮件为可搜索文档。",
+		"author": {
+			"name": "QXC"
+		},
+		"schedule": {
+			"strategy": "interval",
+			"interval_seconds": 900
+		},
+		"permissions": {
+			"net": [
+				{
+					"config_field": "imap_host"
+				}
+			]
+		},
+		"config": {
+			"fields": [
+				{
+					"id": "email",
+					"title": "邮箱地址",
+					"type": "text",
+					"required": true,
+					"placeholder": "someone@163.com",
+					"description": "完整邮箱地址，作为 IMAP 登录用户名。"
+				},
+				{
+					"id": "auth_code",
+					"title": "客户端授权码",
+					"type": "password",
+					"required": true,
+					"description": "网易邮箱的 IMAP 客户端授权码（不是登录密码）。请在网页版邮箱 设置 → POP3/SMTP/IMAP 中开启 IMAP 服务并生成。"
+				},
+				{
+					"id": "imap_host",
+					"title": "IMAP 服务器主机",
+					"type": "text",
+					"required": true,
+					"default_value": "imap.163.com",
+					"description": "@163.com → imap.163.com；@126.com → imap.126.com；@yeah.net → imap.yeah.net；企业邮箱请填写对应主机。仅填写主机名（不带端口）。"
+				},
+				{
+					"id": "imap_port",
+					"title": "IMAP 端口",
+					"type": "number",
+					"required": true,
+					"default_value": 993,
+					"description": "SSL/TLS 端口，通常为 993。"
+				},
+				{
+					"id": "initial_fetch_limit",
+					"title": "首次同步邮件数",
+					"type": "number",
+					"default_value": 200,
+					"description": "首次同步拉取收件箱最近的邮件数量，之后按 UID 增量。"
+				},
+				{
+					"id": "verify_tls",
+					"title": "校验 TLS 证书",
+					"type": "checkbox",
+					"default_value": true,
+					"description": "默认开启。若你的网络环境存在 TLS 拦截代理（公司/学校），可临时关闭以绕过证书链校验；关闭会削弱安全性，仅在你完全信任当前网络时启用。更推荐保持开启，配合下方『受信任 CA 证书』只额外信任该代理根证书。"
+				},
+				{
+					"id": "ca_pem",
+					"title": "受信任 CA 证书（PEM）",
+					"type": "text",
+					"required": false,
+					"description": "可选。当网络存在 TLS 拦截代理、且你希望保持证书校验（verify_tls 开启）时，把代理根证书以 PEM 文本粘贴到这里：连接器会把它追加到内置受信任根证书，仅额外信任这一个 CA，而非完全关闭校验。格式为 -----BEGIN CERTIFICATE----- 到 -----END CERTIFICATE----- 之间的内容，可粘贴单个根证书或整条链。留空则只使用系统内置根证书。"
+				}
+			]
+		}
+	}
+}
