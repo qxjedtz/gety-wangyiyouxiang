@@ -3,6 +3,14 @@
 本文件遵循 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)，
 版本号遵循 [语义化版本](https://semver.org/lang/zh-CN/)。
 
+## 0.2.8
+
+### 变更
+
+- 补充 **MIT LICENSE** 文件，并在 `package.json` 增加 `license: "MIT"`
+  字段，随新 npm 版本发布（连接器会访问用户邮箱，明确开源许可）。
+- 无功能性改动，仅许可与版本元数据。
+
 ## 0.2.7
 
 ### 修复（根因）

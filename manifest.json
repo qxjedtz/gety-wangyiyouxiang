@@ -1,7 +1,7 @@
 {
 	"id": "hks-netease-mail",
 	"name": "网易邮箱",
-	"version": "0.2.7",
+	"version": "0.2.8",
 	"min_gety_app_version": "0.7.0",
 	"capabilities": ["data-source"],
 	"entry": "dist/main.js",
