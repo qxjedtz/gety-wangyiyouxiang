@@ -1,5 +1,5 @@
 {
-	"name": "qxjedtz-netease-mail",
+	"name": "hks-netease-mail",
 	"version": "0.2.7",
 	"description": "通过 IMAP 索引网易邮箱（163/126/yeah/自定义域名）收件箱的最新邮件为可搜索文档。",
 	"keywords": [
@@ -28,7 +28,7 @@
 		"access": "public"
 	},
 	"gety": {
-		"id": "qxjedtz-netease-mail",
+		"id": "hks-netease-mail",
 		"name": "网易邮箱",
 		"version": "0.2.7",
 		"min_gety_app_version": "0.7.0",
@@ -39,7 +39,8 @@
 		"icon": "icon.svg",
 		"description": "通过 IMAP 索引网易邮箱（163/126/yeah/自定义域名）收件箱的最新邮件为可搜索文档。",
 		"author": {
-			"name": "QXC"
+			"name": "黄克胜",
+			"email": "17671668883@163.com"
 		},
 		"schedule": {
 			"strategy": "interval",
